@@ -3,8 +3,20 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Library, Download, Headphones, Heart, FileText } from "lucide-react";
+import { FileText, Headphones, Heart } from "lucide-react";
+
+const guides = [
+  {
+    title: "Food Frequency Profiles",
+    description: "Comprehensive electromagnetic spectrum analysis of common foods, their vibrational signatures, and spiritual properties.",
+    pdfPath: "/Expanded_Food_Frequency_Profiles_for_Frequency.pdf",
+  },
+  {
+    title: "Meridian Frequency Mapping",
+    description: "Complete guide to the 12 TCM meridians, their associated tribes, brain portals, Solfeggio frequencies, and resonant foods.",
+    pdfPath: "/Meridian_Frequency_Mapping_Grok.pdf",
+  },
+];
 
 const resources = {
   guides: [
