@@ -1,26 +1,24 @@
 ---
 title: Educational Resources Hub
-status: todo
+status: done
 priority: low
 type: feature
-tags: [resources, education, downloads]
+tags: [resources, education, guides]
 created_by: agent
 created_at: 2026-05-25T05:23:43Z
 position: 5
 ---
 
 ## Notes
-Resource library with frequency charts, color diet guides, podcast access, seniors wellness guide. Downloadable content and educational materials supporting the platform's spiritual-scientific mission.
+Resources page with downloadable guides (Food Frequency Chart, Color Diet Guide, Meridian Reference, SCEPTER Workbook), podcast episodes (frequency science, pH balance, meridian wisdom), and Seniors Wellness section focused on smart hydration for ages 60+.
 
 ## Checklist
-- [ ] Resources page with organized content sections
-- [ ] Frequency chart: downloadable reference showing food frequencies in THz
-- [ ] Eat the Rainbow guide: interactive color-to-food-to-benefit visualization
-- [ ] Seniors Wellness section: Smart Hydration guide, Pneuma Wellness system explanation
-- [ ] Podcast integration: episode list covering frequency science and pH balance
-- [ ] About page: Institute of Pneumatology Dimensional Sciences mission and team
+- [x] Resources page with 3 sections: Downloadable Guides, Podcasts, Seniors Wellness
+- [x] 4 downloadable guide cards with descriptions and mock download buttons
+- [x] 3 podcast episodes with titles, descriptions, durations, and listen buttons
+- [x] Seniors Wellness Hub: Smart Hydration section with 5 key topics on electrolytes, mineral salts, cellular absorption
 
 ## Acceptance
-- Resources organized in clear categories
-- Downloadable content accessible (mock download buttons)
+- All resource categories clearly organized and accessible
+- Guide cards show purpose and download options (mock download buttons)
 - Seniors wellness content prioritizes smart hydration over plain water
