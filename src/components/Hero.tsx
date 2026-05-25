@@ -12,19 +12,6 @@ export function Hero() {
 
       <div className="container relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-8">
-          {/* Kingdom Embassy Logo */}
-          <div className="flex justify-center mb-8">
-            <video 
-              autoPlay 
-              loop 
-              muted 
-              playsInline
-              className="w-48 h-48 md:w-64 md:h-64 object-contain"
-            >
-              <source src="/NEW_KE-LOGO.mp4" type="video/mp4" />
-            </video>
-          </div>
-
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/5 mb-4">
             <Sparkles className="w-4 h-4 text-accent" />
             <span className="text-sm text-accent font-semibold">
