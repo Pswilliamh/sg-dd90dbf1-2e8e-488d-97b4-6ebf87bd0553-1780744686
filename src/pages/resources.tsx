@@ -3,7 +3,8 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Headphones, Heart } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { FileText, Headphones, Heart, Library, Download } from "lucide-react";
 
 const guides = [
   {
