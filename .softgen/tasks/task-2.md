@@ -1,6 +1,6 @@
 ---
 title: AI Food Frequency Scanner
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [ai, scanner, analysis]
