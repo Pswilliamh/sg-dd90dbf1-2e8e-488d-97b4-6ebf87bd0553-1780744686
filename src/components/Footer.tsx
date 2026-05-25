@@ -14,17 +14,17 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Bridging nutritional science and vibrational frequency for holistic wellness.
+              Bridging spiritual wisdom and vibrational frequency for holistic wellness.
             </p>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4">Platform</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/scan" className="hover:text-accent transition-colors">Food Scanner</Link></li>
-              <li><Link href="/meridian" className="hover:text-accent transition-colors">Meridian Map</Link></li>
+              <li><Link href="/scan" className="hover:text-accent transition-colors">Frequency Scanner</Link></li>
+              <li><Link href="/meridian" className="hover:text-accent transition-colors">Kingdom Wellness</Link></li>
               <li><Link href="/scepter" className="hover:text-accent transition-colors">SCEPTER System</Link></li>
-              <li><Link href="/resources" className="hover:text-accent transition-colors">Resources</Link></li>
+              <li><Link href="/resources" className="hover:text-accent transition-colors">Wellness Resources</Link></li>
             </ul>
           </div>
 
@@ -33,17 +33,24 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/about" className="hover:text-accent transition-colors">Our Mission</Link></li>
               <li><Link href="/about#team" className="hover:text-accent transition-colors">The Institute</Link></li>
-              <li><Link href="/about#science" className="hover:text-accent transition-colors">The Science</Link></li>
-              <li><Link href="/resources#seniors" className="hover:text-accent transition-colors">Seniors Wellness</Link></li>
+              <li><Link href="/about#science" className="hover:text-accent transition-colors">The Wisdom</Link></li>
+              <li><Link href="/resources#seniors" className="hover:text-accent transition-colors">Spiritual Wellness</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Legal</h4>
+            <h4 className="font-semibold mb-4">Connect</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/disclaimer" className="hover:text-accent transition-colors">Disclaimer</Link></li>
-              <li><Link href="/privacy" className="hover:text-accent transition-colors">Privacy</Link></li>
-              <li><Link href="/terms" className="hover:text-accent transition-colors">Terms</Link></li>
+              <li>
+                <a 
+                  href="https://3000-cf3ec784-21d3-4712-a939-d6c3326ed60b.softgen.dev/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-accent transition-colors"
+                >
+                  The Book of Life →
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -56,8 +63,8 @@ export function Footer() {
             Sponsored by Kingdom of Heaven Embassy · © 2026
           </p>
           <p className="text-xs text-muted-foreground mt-4 max-w-3xl mx-auto">
-            Educational and personal wellness exploration only. This platform does not provide medical or professional nutritional advice. 
-            Always consult with a physician or healthcare professional concerning your health needs.
+            For spiritual wellness exploration only. This platform does not provide medical or professional advice. 
+            Always consult with healthcare professionals concerning your specific health needs.
           </p>
         </div>
       </div>

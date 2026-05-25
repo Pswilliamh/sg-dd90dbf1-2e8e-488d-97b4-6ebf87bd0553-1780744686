@@ -24,7 +24,7 @@ export function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Bridge nutritional science and vibrational frequency through AI-powered food analysis, TCM meridian mapping, and sacred manifestation.
+            Bridge spiritual wisdom and vibrational frequency through AI-powered food analysis, Kingdom Wellness meridian mapping, and sacred manifestation.
           </p>
 
           <div className="h-2 w-full max-w-2xl mx-auto rounded-full frequency-gradient opacity-70" />
@@ -48,7 +48,7 @@ export function Hero() {
             >
               <Link href="/about">
                 <Waves className="w-5 h-5 mr-2" />
-                Explore the Science
+                Explore the Wisdom
               </Link>
             </Button>
           </div>
@@ -60,7 +60,7 @@ export function Hero() {
             </div>
             <div className="space-y-2">
               <div className="text-3xl font-display font-bold text-primary">12</div>
-              <div className="text-muted-foreground">TCM Meridians</div>
+              <div className="text-muted-foreground">Kingdom Pathways</div>
             </div>
             <div className="space-y-2">
               <div className="text-3xl font-display font-bold text-accent">7</div>

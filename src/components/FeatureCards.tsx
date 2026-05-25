@@ -5,38 +5,38 @@ import Link from "next/link";
 const features = [
   {
     icon: Scan,
-    title: "AI Food Frequency Analysis",
+    title: "AI Frequency Analysis",
     description: "Scan any food to reveal its electromagnetic signature, vibrational score in THz, and alkalinity profile through Gemini Vision AI.",
     href: "/scan",
     color: "text-spectrum-violet",
   },
   {
     icon: CircleDot,
-    title: "T.S.S.P.W. Meridian Mapping",
-    description: "Connect food colors to the 12 TCM meridians, spiritual gateways, brain portals, and Solfeggio frequencies.",
+    title: "Kingdom Wellness Meridian Mapping",
+    description: "Connect food colors to the 12 spiritual energy pathways, divine tribes, brain portals, and Solfeggio frequencies.",
     href: "/meridian",
-    color: "text-spectrum-cyan",
+    color: "text-primary",
   },
   {
     icon: Sparkles,
     title: "SCEPTER Manifestation System",
-    description: "7-step Kingdom framework integrating biblical numerology, elements, and musical notes for aligned manifestation.",
+    description: "7-step Kingdom framework for aligning your spiritual purpose with your vibrational intake through sacred manifestation.",
     href: "/scepter",
     color: "text-accent",
   },
   {
     icon: Heart,
-    title: "Seniors Wellness Hub",
-    description: "Smart Hydration guidance and Pneuma Wellness system emphasizing electrolytes and cellular absorption for those over 60.",
+    title: "Spiritual Wellness for Seniors",
+    description: "Smart Hydration wisdom for ages 60+, focusing on cellular energy, electrolyte balance, and divine nourishment.",
     href: "/resources#seniors",
     color: "text-spectrum-green",
   },
   {
     icon: Library,
-    title: "Educational Resources",
-    description: "Frequency charts, color diet guides, and podcast episodes covering vibrational science and pH balance.",
+    title: "Wellness Resources",
+    description: "Frequency charts, spiritual guides, consciousness podcasts, and downloadable materials for your wellness journey.",
     href: "/resources",
-    color: "text-spectrum-orange",
+    color: "text-spectrum-blue",
   },
 ];
 
@@ -44,12 +44,12 @@ export function FeatureCards() {
   return (
     <section className="py-24 relative">
       <div className="container">
-        <div className="text-center mb-16 space-y-4">
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            Explore the <span className="text-primary">Vibrational</span> Science
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <h2 className="text-3xl md:text-5xl font-display font-bold">
+            Your <span className="text-primary">Spiritual Wellness</span> Journey
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Five integrated systems to align your nutritional choices with electromagnetic harmony
+          <p className="text-lg text-muted-foreground">
+            Integrate ancient wisdom with modern frequency science for holistic transformation
           </p>
         </div>
 
@@ -58,10 +58,10 @@ export function FeatureCards() {
             const Icon = feature.icon;
             return (
               <Link key={index} href={feature.href}>
-                <Card className="p-8 h-full hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10 group cursor-pointer">
+                <Card className="p-8 h-full hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10 cursor-pointer group">
                   <div className="space-y-4">
-                    <div className="inline-flex p-3 rounded-lg bg-muted/50 group-hover:bg-primary/10 transition-colors">
-                      <Icon className={`w-8 h-8 ${feature.color}`} />
+                    <div className={`w-14 h-14 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                      <Icon className={`w-7 h-7 ${feature.color}`} />
                     </div>
                     <h3 className="text-xl font-display font-semibold group-hover:text-primary transition-colors">
                       {feature.title}
