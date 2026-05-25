@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card/50 mt-24">
       <div className="container py-12">
-        <div className="grid md:grid-cols-5 gap-8">
+        <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-6 h-6 text-primary" />
@@ -45,18 +45,6 @@ export function Footer() {
               <li><Link href="/privacy" className="hover:text-accent transition-colors">Privacy</Link></li>
               <li><Link href="/terms" className="hover:text-accent transition-colors">Terms</Link></li>
             </ul>
-          </div>
-
-          <div className="flex items-start justify-center md:justify-end">
-            <video 
-              autoPlay 
-              loop 
-              muted 
-              playsInline
-              className="w-32 h-32 object-contain"
-            >
-              <source src="/NEW_KE-LOGO.mp4" type="video/mp4" />
-            </video>
           </div>
         </div>
 

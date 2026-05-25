@@ -86,19 +86,28 @@ export default function ResourcesPage() {
       <Navigation />
       <main className="min-h-screen py-20">
         <div className="container space-y-12">
-          <div className="text-center space-y-4 max-w-3xl mx-auto">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Library className="w-8 h-8 text-primary" />
-              <Badge variant="outline" className="text-accent border-accent">
-                Knowledge Center
-              </Badge>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16">
+            <div className="max-w-2xl text-center md:text-left space-y-4">
+              <h1 className="text-4xl md:text-5xl font-display font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+                Educational Resources
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Deepen your understanding of vibrational nutrition, frequency science, and spiritual wellness
+              </p>
             </div>
-            <h1 className="font-display text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-              Educational Resources
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Comprehensive guides, charts, and media to deepen your understanding of vibrational nutrition and spiritual wellness.
-            </p>
+            
+            {/* Kingdom Embassy Logo */}
+            <div className="flex-shrink-0">
+              <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                className="w-64 h-64 md:w-80 md:h-80 object-contain"
+              >
+                <source src="/NEW_KE-LOGO.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
 
           <section className="space-y-6">
