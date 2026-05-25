@@ -50,10 +50,11 @@ export function AnalysisResults({ onReset }: AnalysisResultsProps) {
 
       {/* Spectrum & Alkalinity */}
       <div className="grid md:grid-cols-2 gap-6">
-        <SpectrumBar colors={results.dominantColors} />
+        <SpectrumBar dominantColors={results.dominantColors} />
         <AlkalinityIndicator 
-          phBalance={results.phBalance} 
-          pralScore={results.pralScore} 
+          ph={results.phBalance} 
+          pral={results.pralScore} 
+          level={results.pralScore < 0 ? "Alkaline" : "Acidic"}
         />
       </div>
 
