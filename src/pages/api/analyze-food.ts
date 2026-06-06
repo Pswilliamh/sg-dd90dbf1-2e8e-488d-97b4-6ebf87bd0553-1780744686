@@ -21,7 +21,10 @@ export default async function handler(
 
   const { image, description } = req.body;
 
-  // Check for API key
+  if (!image && !description) {
+    return res.status(400).json({ error: "Please provide an image or description" });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(500).json({ 
@@ -30,56 +33,52 @@ export default async function handler(
   }
 
   try {
-    // Prepare the request to Gemini API
-    const prompt = `Analyze this food image and provide a detailed vibrational frequency analysis. Return a JSON object with:
-- foodName: specific name of the food/meal
-- frequencyScore: electromagnetic frequency in THz (range 400-790 based on color spectrum)
-- dominantColors: array of dominant colors (red, orange, yellow, green, cyan, blue, violet)
-- phBalance: estimated pH value (0-14)
-- pralScore: Potential Renal Acid Load score (negative = alkaline, positive = acidic)
-- nutrients: array of key nutrients with values (e.g., Omega-3, Vitamin C, Protein, Fiber)
-- vibrationalProperties: array of spiritual/energetic properties
-- narrative: 2-3 sentence holistic explanation of the food's vibrational impact
+    // Prepare the prompt
+    const prompt = `You are a spiritual wellness frequency analyst. Analyze this food and provide a detailed vibrational frequency assessment.
 
-Base frequency calculations on the electromagnetic color spectrum:
-- Red foods: ~430 THz
-- Orange foods: ~480 THz
-- Yellow foods: ~520 THz
-- Green foods: ~560 THz
-- Cyan foods: ~610 THz
-- Blue foods: ~670 THz
-- Violet foods: ~730 THz`;
+${description ? `Food Description: ${description}` : 'Analyze the food in this image.'}
 
+Return a JSON object with this exact structure:
+{
+  "foodName": "name of the food",
+  "frequencyScore": number between 400-790 (THz on electromagnetic spectrum),
+  "dominantColors": ["color1", "color2", "color3"] (actual colors like "Red", "Green", "Orange"),
+  "phBalance": number between 0-14,
+  "pralScore": number (-50 to +50, negative = alkaline, positive = acidic),
+  "nutrients": [
+    {"name": "Vitamin C", "value": "amount"},
+    {"name": "Protein", "value": "amount"},
+    {"name": "Fiber", "value": "amount"},
+    {"name": "Omega-3", "value": "amount"}
+  ],
+  "vibrationalProperties": ["property1", "property2", "property3"] (spiritual/energetic qualities like "Grounding", "Clarity", "Vitality"),
+  "narrative": "2-3 sentences explaining the food's electromagnetic signature, spiritual properties, and how it resonates with the body's energy field"
+}
+
+Focus on the spiritual and vibrational aspects of the food. Use color frequencies, Solfeggio tones, and energy meridian language.`;
+
+    // Build request payload
     const requestBody: any = {
       contents: [{
-        parts: [
-          { text: prompt }
-        ]
-      }]
+        parts: image ? [
+          { text: prompt },
+          { 
+            inline_data: {
+              mime_type: "image/jpeg",
+              data: image.split(',')[1] // Remove data:image/jpeg;base64, prefix
+            }
+          }
+        ] : [{ text: prompt }]
+      }],
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 1024,
+      }
     };
 
-    // Add image if provided
-    if (image) {
-      // Extract base64 data from data URL
-      const base64Data = image.split(',')[1];
-      const mimeType = image.split(';')[0].split(':')[1];
-      
-      requestBody.contents[0].parts.push({
-        inline_data: {
-          mime_type: mimeType,
-          data: base64Data
-        }
-      });
-    } else if (description) {
-      // Add text description
-      requestBody.contents[0].parts.push({
-        text: `Food description: ${description}`
-      });
-    }
-
-    // Call Gemini API
+    // Call Gemini API with correct endpoint and model
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: {
@@ -91,30 +90,28 @@ Base frequency calculations on the electromagnetic color spectrum:
 
     if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.error?.message || "Gemini API request failed");
+      console.error("Gemini API Error:", errorData);
+      throw new Error(errorData.error?.message || "Failed to analyze food");
     }
 
     const data = await response.json();
     
-    // Extract the text response
-    const textResponse = data.candidates[0]?.content?.parts[0]?.text;
+    // Extract the generated content
+    const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
     
-    if (!textResponse) {
+    if (!generatedText) {
       throw new Error("No response from Gemini API");
     }
 
-    // Parse JSON from response (removing markdown code blocks if present)
-    const jsonMatch = textResponse.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      throw new Error("Could not extract JSON from Gemini response");
-    }
+    // Parse JSON from the response
+    // Remove markdown code blocks if present
+    const cleanedText = generatedText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const analysisResult: AnalysisResult = JSON.parse(cleanedText);
 
-    const analysisResult: AnalysisResult = JSON.parse(jsonMatch[0]);
-    
     return res.status(200).json(analysisResult);
 
   } catch (error) {
-    console.error("Gemini API error:", error);
+    console.error("Analysis error:", error);
     return res.status(500).json({ 
       error: error instanceof Error ? error.message : "Analysis failed" 
     });
